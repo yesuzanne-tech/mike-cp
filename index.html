@@ -790,7 +790,10 @@ function lanceMots(a, b, renf) {
 function lanceMotsDev(d, serie) {
   var tous = [], i, label = d.titre + " : mini-quiz " + (serie + 1);
   for (i = 0; i < MOTS_OUTILS.length; i++) { tous.push(i); }
-  var ids = melangeTab(tous, Math.random).slice(0, Math.min(NB_DEV_Q, tous.length));
+  var oblig = d.motsDevoir || [], autres = [];
+  for (i = 0; i < tous.length; i++) { if (oblig.indexOf(tous[i]) < 0) { autres.push(tous[i]); } }
+  var ids = oblig.concat(melangeTab(autres, Math.random).slice(0, Math.max(0, Math.min(NB_DEV_Q, tous.length) - oblig.length)));
+  ids = melangeTab(ids, Math.random);
   motSess = { ids: ids, i: 0, ok: 0, rl: [], label: label, dev: { id: d.id, serie: serie } };
   var pm = state.motsEnc && state.motsEnc[label];
   if (pm && pm.i > 0 && pm.i < pm.ids.length) { motSess = { ids: pm.ids, i: pm.i, ok: pm.ok, rl: pm.rl || [], label: label, dev: { id: d.id, serie: serie } }; }
@@ -1209,7 +1212,7 @@ function showHome() {
 /* Pour ajouter un devoir : une ligne dans DEVOIRS { id, date: "AAAA-MM-JJ" (jour pour lequel il est donné), titre, lecons: [ids] }.
    Le module n'est actif que jusqu'à cette date incluse ; sans devoir actif, le bouton est grisé. */
 var DEVOIRS = [
-  { id: "d20261201", date: "2026-12-01", titre: "Devoirs du mardi 1er décembre", lecons: ["mo"],
+  { id: "d20261201", date: "2026-12-01", titre: "Devoirs du mardi 1er décembre", lecons: ["mo"], motsDevoir: [14, 15, 16],
     texte: [["Français", "Faire les exercices 1, 2 et 3 de la page 33 du livre Lecture Piano avec l'aide d'un adulte. Ne pas écrire dans le livre. Apprendre et copier deux fois les mots outils 15, 16, 17 (à, du, chez). Pour ceux qui ne sont pas passés, revoir la poésie."], ["Divers", "Apporter le pique-nique si nous mangeons à la cantine."]] }
 ];
 var NB_DEV_SERIES = 5, NB_DEV_Q = 10, devRetour = null;
