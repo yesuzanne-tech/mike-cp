@@ -78,6 +78,9 @@ details.ex summary { cursor: pointer; font-weight: bold; font-size: 17px; paddin
 .duo { display: flex; gap: 10px; }
 .duo .bouton { flex: 1; }
 .ecoute { display: inline-block; font-family: var(--police); font-size: 22px; font-weight: bold; padding: 10px 16px; margin: 6px 0; border-radius: 10px; border: 3px solid var(--bleu-fonce); background: #fff; color: var(--bleu-fonce); cursor: pointer; -webkit-appearance: none; appearance: none; }
+
+body.clavier-ouvert .carte-saisie { position: fixed; top: 0; left: 0; right: 0; z-index: 100; margin: 0; border-radius: 0 0 16px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+body.clavier-ouvert .carte-saisie > .petit:not(#mot-msg), body.clavier-ouvert .carte-saisie > h2, body.clavier-ouvert .carte-saisie > .suivi, body.clavier-ouvert .carte-saisie > .gp { display: none; }
 </style>
 </head>
 <body>
@@ -802,7 +805,7 @@ function lanceMotsDev(d, serie) {
 function parleMot(m) { parler((m.p || m.w) + "."); }
 function showMot() {
   var s = motSess, m = MOTS_OUTILS[s.ids[s.i]];
-  var h = '<div class="carte"><p class="petit">Mot ' + (s.i + 1) + ' sur ' + s.ids.length + '</p><h2>Écoute et écris</h2>';
+  var h = '<div class="carte carte-saisie"><p class="petit">Mot ' + (s.i + 1) + ' sur ' + s.ids.length + '</p><h2>Écoute et écris</h2>';
   h += '<button class="bouton orange" id="ecoute">🔊 Écouter le mot</button>';
   h += '<input id="mrep" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" style="width:100%;font-size:26px;padding:10px;margin:12px 0;box-sizing:border-box">';
   h += '<button class="bouton" id="mval">Valider</button></div>';
@@ -810,6 +813,13 @@ function showMot() {
   bind("ecoute", function () { parleMot(m); });
   bind("mval", validerMot);
   var inp = document.getElementById("mrep");
+  if (inp) {
+    inp.addEventListener("focus", function () {
+      document.body.className = (document.body.className || "") + " clavier-ouvert";
+      window.scrollTo(0, 0); window.setTimeout(function () { window.scrollTo(0, 0); }, 120); window.setTimeout(function () { window.scrollTo(0, 0); }, 450);
+    }, false);
+    inp.addEventListener("blur", function () { window.setTimeout(function () { document.body.className = (document.body.className || "").replace(/\s*clavier-ouvert/g, ""); }, 700); }, false);
+  }
   if (inp) { inp.addEventListener("keydown", function (e) { if (e.keyCode === 13) { validerMot(); } }); }
   parleMot(m);
 }
