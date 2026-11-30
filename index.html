@@ -713,11 +713,12 @@ var MOTS_OUTILS = [
   { w: "il", f: "Il mange une pomme." }, { w: "elle", f: "Elle chante." }, { w: "sur", f: "Le livre est sur la table." }, { w: "alors", f: "Il pleut, alors je prends mon parapluie." },
   { w: "est", f: "Le ciel est bleu." }, { w: "de", f: "Un verre de lait." }, { w: "les", f: "Les enfants jouent." }, { w: "au", f: "Je vais au parc." },
   { w: "avec", f: "Je joue avec mon frère." }, { w: "puis", f: "Je mange, puis je dors." }, { w: "à", f: "Elle va à la plage." }, { w: "du", f: "Je bois du jus." },
-  { w: "chez", f: "Je vais chez mamie." }, { w: "ne … pas", p: "ne, pas", f: "Il ne dort pas." }, { w: "n' … pas", p: "n apostrophe, pas", f: "Il n'a pas faim." },
-  { w: "dans", f: "Le chat est dans la maison." }, { w: "des", f: "J'ai des billes." }, { w: "et", f: "Le chat et le chien." }
-];
-var MO = { id: "mo", titre: "Les mots outils (1 à 22)", emoji: "🧰", poids: 1,
-  retenir: ["Les mots outils sont des petits mots qu'on utilise tout le temps : le, la, un, une, il, elle, sur, alors, est, de, les, au, avec, puis, à, du, chez, ne … pas, n' … pas, dans, des, et.", "Je dois savoir les écrire sans regarder le mot."],
+  { w: "chez", f: "Je vais chez mamie." }];
+/* Mots 18 à 22 (pas encore appris par Mike) : à ajouter au fur et à mesure :
+   { w: "ne … pas", p: "ne, pas", f: "Il ne dort pas." }, { w: "n' … pas", p: "n apostrophe, pas", f: "Il n'a pas faim." },
+   { w: "dans", f: "Le chat est dans la maison." }, { w: "des", f: "J'ai des billes." }, { w: "et", f: "Le chat et le chien." } */
+var MO = { id: "mo", titre: "Les mots outils (1 à 17)", emoji: "🧰", poids: 1,
+  retenir: ["Les mots outils sont des petits mots qu'on utilise tout le temps : le, la, un, une, il, elle, sur, alors, est, de, les, au, avec, puis, à, du, chez.", "Je dois savoir les écrire sans regarder le mot."],
   lire: ["Colorie le cœur quand tu sais écrire le mot sans le regarder."],
   exos: [
     { titre: "Complète la phrase (1)", qs: [
@@ -739,13 +740,28 @@ var MO = { id: "mo", titre: "Les mots outils (1 à 22)", emoji: "🧰", poids: 1
     { titre: "Complète la phrase (3)", qs: [
       Q("Elle va ___ la plage.", ["à", "a", "au"], 0, "Elle va à la plage (lieu).", "🏖️"),
       Q("Je bois ___ jus.", ["du", "dû", "de"], 0, "du jus.", "🧃"),
-      Q("Je vais ___ mamie.", ["chez", "chè", "ché"], 0, "chez mamie.", "👵"),
-      Q("Il ___ dort ___.", ["ne … pas", "n' … pas", "nes … pas"], 0, "Il ne dort pas.", "😴"),
-      Q("Il ___ a ___ faim.", ["n' … pas", "ne … pas", "nes … pas"], 0, "Il n'a pas faim.", "🍽️"),
-      Q("Le chat est ___ la maison.", ["dans", "dan", "dant"], 0, "dans la maison.", "🏠"),
-      Q("J'ai ___ billes.", ["des", "dés", "de"], 0, "des billes : plusieurs.", "🔵"),
-      Q("Le chat ___ le chien.", ["et", "est", "e"], 0, "Le chat et le chien : on relie deux mots.", "🐱🐕")] }
-  ] };
+      Q("Je vais ___ mamie.", ["chez", "chè", "ché"], 0, "chez mamie.", "👵")] },
+    { titre: "Quel est le bon mot ? (1)", qs: [
+      Q("Quel mot s'écrit comme ça ?  « le »", ["le", "la", "les"], 0, "On écrit : le.", "🔤"),
+      Q("Je mets ___ manteau. (un seul manteau)", ["le", "la", "les"], 0, "Le manteau : masculin.", "🧥"),
+      Q("Elle ouvre ___ porte.", ["la", "le", "les"], 0, "La porte : féminin.", "🚪"),
+      Q("Papa lit ___ livre.", ["un", "une", "les"], 0, "Un livre : masculin.", "📚"),
+      Q("Maman mange ___ orange.", ["une", "un", "les"], 0, "Une orange : féminin.", "🍊"),
+      Q("Mon frère dort : ___ est fatigué.", ["il", "elle", "est"], 0, "Un garçon : il.", "😴"),
+      Q("Ma sœur lit : ___ est contente.", ["elle", "il", "et"], 0, "Une fille : elle.", "📖"),
+      Q("Le chat saute ___ le canapé.", ["sur", "chez", "du"], 0, "sur le canapé.", "🛋️")] },
+    { titre: "Quel est le bon mot ? (2)", qs: [
+      Q("Il fait froid, ___ je mets un bonnet.", ["alors", "puis", "avec"], 0, "alors : donc.", "🧣"),
+      Q("Le soleil ___ chaud.", ["est", "et", "au"], 0, "Le soleil est chaud : verbe être.", "☀️"),
+      Q("La queue ___ chat est longue.", ["du", "de la", "des"], 0, "La queue du chat.", "🐈"),
+      Q("Je range ___ jouets. (plusieurs)", ["les", "le", "la"], 0, "Plusieurs jouets : les.", "🧸"),
+      Q("Je vais ___ cinéma.", ["au", "à", "aux"], 0, "à + le = au.", "🎬"),
+      Q("Je dessine ___ mes crayons.", ["avec", "chez", "sur"], 0, "avec mes crayons.", "✏️"),
+      Q("Je me lave les mains, ___ je mange.", ["puis", "chez", "du"], 0, "puis : ensuite.", "🧼"),
+      Q("Je donne un cadeau ___ ma sœur.", ["à", "a", "au"], 0, "Je donne à ma sœur.", "🎁"),
+      Q("Je mange ___ pain.", ["du", "dû", "de"], 0, "du pain.", "🍞"),
+      Q("Ce soir, je dors ___ ma tante.", ["chez", "sur", "au"], 0, "chez ma tante.", "🛏️")] }
+                                ] };
 MATIERES[0].lecons = [MO];
 
 function motsEtat() { if (!state.mots) { state.mots = {}; } return state.mots; }
@@ -753,12 +769,12 @@ function normMot(s) { return String(s).toLowerCase().replace(/[’`]/g, "'").rep
 function coeurs(n) { var r = "", i; for (i = 0; i < 3; i++) { r += (i < n ? "♥" : "♡"); } return r; }
 var motSess = null;
 function showMots() {
-  var st = motsEtat(), h = '<div class="carte"><h2>✍️ Dictée des mots outils</h2><p>Écoute le mot, puis écris-le avec le clavier. Un cœur se remplit à chaque mot réussi (3 cœurs = mot appris).</p>';
-  h += '<button class="bouton orange" id="m1">Mots 1 à 11</button><button class="bouton orange" id="m2">Mots 12 à 22</button><button class="bouton second" id="m3">Les mots à renforcer</button></div><div class="carte">';
+  var st = motsEtat(), h = '<div class="carte"><h2>✍️ Dictée des mots outils</h2><p>Écoute le mot, puis écris-le avec le clavier. Chaque mot réussi gagne un cœur (3 cœurs = mot appris).</p>';
+  h += '<button class="bouton orange" id="m1">Tous les mots (1 à 17)</button><button class="bouton second" id="m3">Les mots à renforcer</button></div><div class="carte">';
   for (var i = 0; i < MOTS_OUTILS.length; i++) { h += '<div class="rang">' + (i + 1) + ' · <b>' + esc(MOTS_OUTILS[i].w) + '</b> <span style="color:#d6336c;float:right">' + coeurs(Math.min(3, st[MOTS_OUTILS[i].w] || 0)) + '</span></div>'; }
   h += '</div><button class="bouton second" id="b-ret">Retour</button>';
   go(h);
-  bind("m1", function () { lanceMots(0, 10, false); }); bind("m2", function () { lanceMots(11, 21, false); }); bind("m3", function () { lanceMots(0, 21, true); });
+  bind("m1", function () { lanceMots(0, MOTS_OUTILS.length - 1, false); }); bind("m3", function () { lanceMots(0, MOTS_OUTILS.length - 1, true); });
   bind("b-ret", function () { showMatiere(0); });
 }
 function lanceMots(a, b, renf) {
@@ -771,7 +787,16 @@ function lanceMots(a, b, renf) {
   if (pm && pm.i > 0 && pm.i < pm.ids.length) { motSess = { ids: pm.ids, i: pm.i, ok: pm.ok, rl: pm.rl || [], label: motSess.label }; }
   showMot();
 }
-function parleMot(m) { parler((m.p || m.w) + ". " + m.f + " " + (m.p || m.w) + "."); }
+function lanceMotsDev(d, serie) {
+  var tous = [], i, label = d.titre + " : mini-quiz " + (serie + 1);
+  for (i = 0; i < MOTS_OUTILS.length; i++) { tous.push(i); }
+  var ids = melangeTab(tous, Math.random).slice(0, Math.min(NB_DEV_Q, tous.length));
+  motSess = { ids: ids, i: 0, ok: 0, rl: [], label: label, dev: { id: d.id, serie: serie } };
+  var pm = state.motsEnc && state.motsEnc[label];
+  if (pm && pm.i > 0 && pm.i < pm.ids.length) { motSess = { ids: pm.ids, i: pm.i, ok: pm.ok, rl: pm.rl || [], label: label, dev: { id: d.id, serie: serie } }; }
+  showMot();
+}
+function parleMot(m) { parler((m.p || m.w) + "."); }
 function showMot() {
   var s = motSess, m = MOTS_OUTILS[s.ids[s.i]];
   var h = '<div class="carte"><p class="petit">Mot ' + (s.i + 1) + ' sur ' + s.ids.length + '</p><h2>Écoute et écris</h2>';
@@ -793,7 +818,7 @@ function validerMot() {
   s.rl.push({ q: "Dictée : « " + m.w + " »", r: rep, b: m.w, ok: juste ? 1 : 0 });
   if (!state.motsEnc) { state.motsEnc = {}; }
   state.motsEnc[s.label] = { ids: s.ids, i: s.i + 1, ok: s.ok, rl: s.rl }; saveState();
-  var h = '<div class="carte"><h2>' + (juste ? "Bravo ! ✅" : "Pas tout à fait") + '</h2><p>Le mot est : <b style="font-size:26px">' + esc(m.w) + '</b></p>' + (juste ? '' : '<p>Tu as écrit : ' + esc(rep) + '</p>') + '<p class="petit">' + esc(m.f) + '</p><p style="color:#d6336c">' + coeurs(Math.min(3, st[m.w] || 0)) + '</p><button class="bouton" id="msuite">' + (s.i + 1 < s.ids.length ? "Mot suivant" : "Terminer") + '</button></div>';
+  var h = '<div class="carte"><h2>' + (juste ? "Bravo ! ✅" : "Pas tout à fait") + '</h2><p>Le mot est : <b style="font-size:26px">' + esc(m.w) + '</b></p>' + (juste ? '' : '<p>Tu as écrit : ' + esc(rep) + '</p>') + '<button class="bouton" id="msuite">' + (s.i + 1 < s.ids.length ? "Mot suivant" : "Terminer") + '</button></div>';
   go(h);
   bind("msuite", function () { s.i++; if (s.i < s.ids.length) { showMot(); } else { finMots(); } });
 }
@@ -802,7 +827,12 @@ function finMots() {
   if (state.motsEnc) { delete state.motsEnc[s.label]; }
   logExercice({ id: new Date().getTime(), d: isoToday(), h: heureNow(), k: "mots", g: s.label, ok: s.ok, n: n, qs: s.rl });
   state.history.push({ h: heureNow(), d: isoToday(), k: "mots", g: s.label, s: Math.round(s.ok / n * 10), ok: s.ok, n: n });
+  if (s.dev) { var dvs = devScores(s.dev.id); if (dvs[s.dev.serie] === undefined || s.ok > dvs[s.dev.serie]) { dvs[s.dev.serie] = s.ok; } }
   saveState();
+  if (s.dev) {
+    go('<div class="carte"><h2>Mini-quiz terminé</h2><p><b>' + s.ok + ' / ' + n + '</b> mots bien écrits.</p></div><button class="bouton orange" id="mres">Retour aux devoirs</button>');
+    bind("mres", function () { showDevoir(s.dev.id); }); return;
+  }
   go('<div class="carte"><h2>Dictée terminée</h2><p><b>' + s.ok + ' / ' + n + '</b> mots bien écrits.</p></div><button class="bouton orange" id="mres">Voir les cœurs</button><button class="bouton second" id="mh">Accueil</button>');
   bind("mres", showMots); bind("mh", showHome);
 }
@@ -970,6 +1000,7 @@ function parler(texte) {
       if (k >= parts.length) { return; }
       var p = parts[k++].replace(/^\s+|\s+$/g, "");
       if (!p) { suite(); return; }
+      if (p === "§.") { window.setTimeout(suite, 1500); return; }
       var fini = false;
       var passe = function () { if (fini) { return; } fini = true; window.setTimeout(suite, 650); };
       var u = new SpeechSynthesisUtterance(p);
@@ -984,9 +1015,16 @@ function parler(texte) {
     window.setTimeout(suite, enCours ? 350 : 80);
   } catch (e) {}
 }
-function pourVoix(x) { return String(x).replace(/[\uD83D][\uDFE0-\uDFEB]/g, "").replace(/\s*:\s*/g, ", ").replace(/^[\s,]+/, ""); }
+function opsVoix(x) {
+  return String(x).replace(/(\d|\))\s*[-\u2212\u2013\u2014]\s*(?=\d|\()/g, "$1 moins ").replace(/\s[-\u2212\u2013\u2014]\s/g, " moins ")
+    .replace(/\s*\+\s*/g, " plus ").replace(/\s*[\u00D7*]\s*/g, " fois ").replace(/\s*\u00F7\s*/g, " divisé par ").replace(/\s*=\s*/g, " égale ").replace(/([0-9]) x ([0-9])/g, "$1 fois $2");
+}
+function pourVoix(x) { return opsVoix(x).replace(/[\uD83D][\uDFE0-\uDFEB]/g, "").replace(/\s*:\s*/g, ", ").replace(/^[\s,]+/, ""); }
 function texteQuestion(q) {
   var t = pourVoix(q.q), i, o = [];
+  t = t.replace(/[\s,]+$/, "");
+  if (!/[.!?]$/.test(t)) { t += "."; }
+  if (q.t === "ordre" || q.o.length) { t += " §."; }
   if (q.t === "ordre") { var ordreAff = q.melange || [], n; for (n = 0; n < ordreAff.length; n++) { o.push(pourVoix(q.items[ordreAff[n]])); } t += " " + o.join(". ") + "."; }
   else if (q.o.length) { for (i = 0; i < q.o.length; i++) { o.push(pourVoix(q.o[i])); } t += " " + o.join(". ") + "."; }
   return t;
@@ -1171,8 +1209,8 @@ function showHome() {
 /* Pour ajouter un devoir : une ligne dans DEVOIRS { id, date: "AAAA-MM-JJ" (jour pour lequel il est donné), titre, lecons: [ids] }.
    Le module n'est actif que jusqu'à cette date incluse ; sans devoir actif, le bouton est grisé. */
 var DEVOIRS = [
-  { id: "d20261130", date: "2026-11-30", titre: "Devoirs du lundi 30 novembre", lecons: ["c9"],
-    texte: [["Français", "Faire les exercices 4 et 5 de la page 32 du livre Lecture Piano avec l'aide d'un adulte. Ne pas écrire dans le livre. Apprendre la poésie en entier."], ["Mathématiques", "Apprendre C9 et lire N9. Faire l'exercice dans le cahier de devoirs."], ["Divers", "Faire signer le cahier rouge, le cahier du jour, les fiches et le fichier dans la pochette. Et signer le cahier d'écriture."]] }
+  { id: "d20261201", date: "2026-12-01", titre: "Devoirs du mardi 1er décembre", lecons: ["mo"],
+    texte: [["Français", "Faire les exercices 1, 2 et 3 de la page 33 du livre Lecture Piano avec l'aide d'un adulte. Ne pas écrire dans le livre. Apprendre et copier deux fois les mots outils 15, 16, 17 (à, du, chez). Pour ceux qui ne sont pas passés, revoir la poésie."], ["Divers", "Apporter le pique-nique si nous mangeons à la cantine."]] }
 ];
 var NB_DEV_SERIES = 5, NB_DEV_Q = 10, devRetour = null;
 var NOMS_JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], NOMS_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -1267,7 +1305,9 @@ function showDevoir(id) {
   for (k = 0; k < NB_DEV_SERIES; k++) { (function (n) { bind("dq" + n, function () { lancerDevQuiz(id, n); }); })(k); }
 }
 function lancerDevQuiz(id, serie) {
-  var d = devParId(id), qs = d ? buildDevQuiz(d, serie) : [];
+  var d = devParId(id);
+  if (d && d.lecons.length === 1 && d.lecons[0] === "mo") { lanceMotsDev(d, serie); return; }
+  var qs = d ? buildDevQuiz(d, serie) : [];
   if (!qs.length) { showDevoir(id); return; }
   lancer("devquiz", d.titre + " : mini-quiz " + (serie + 1), qs, mkCtx("dev", id, serie));
 }
@@ -1312,6 +1352,7 @@ function showLecon(mi, li) {
 }
 function showExos(mi, li) {
   var l = MATIERES[mi].lecons[li], i;
+  if (l.id === "mo") { showMots(); return; }
   var h = '<div class="carte"><h2>' + l.emoji + ' Exercices · ' + esc(l.titre) + '</h2>';
   for (i = 0; i < l.exos.length; i++) { h += '<button class="option" id="x' + i + '">' + esc(l.exos[i].titre) + ' <span class="petit">(' + l.exos[i].qs.length + ' questions)</span></button>'; }
   h += '<button class="bouton orange" id="x-tout">🎲 Un mélange de toute la leçon</button>';
