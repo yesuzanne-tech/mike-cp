@@ -972,11 +972,23 @@ function toutesLecons() { var r = [], i, j; for (i = 0; i < MATIERES.length; i++
 function leconParId(id) { var t = toutesLecons(); for (var i = 0; i < t.length; i++) { if (t[i].l.id === id) { return t[i]; } } return null; }
 
 /* ---------- Voix ---------- */
+function meilleureVoixFr(voices) {
+  var best = null, bs = -1, i, v, l, n, sc;
+  for (i = 0; i < voices.length; i++) {
+    v = voices[i]; l = String(v.lang || "").toLowerCase().replace("_", "-"); n = String(v.name || "").toLowerCase();
+    if (l.indexOf("fr") !== 0) { continue; }
+    sc = 1;
+    if (l === "fr-fr") { sc += 4; }
+    if (/enhanced|premium|am\u00e9lior|haute qualit/.test(n)) { sc += 3; }
+    if (/thomas|am\u00e9lie|amelie|audrey|aur\u00e9lie|marie/.test(n)) { sc += 1; }
+    if (sc > bs) { bs = sc; best = v; }
+  }
+  return best;
+}
 var voixFr = null;
 function chercheVoix() {
   try {
-    var v = window.speechSynthesis.getVoices();
-    for (var i = 0; i < v.length; i++) { if (v[i].lang && v[i].lang.toLowerCase().indexOf("fr") === 0) { voixFr = v[i]; break; } }
+    voixFr = meilleureVoixFr(window.speechSynthesis.getVoices());
   } catch (e) {}
 }
 try { chercheVoix(); window.speechSynthesis.onvoiceschanged = chercheVoix; } catch (e) {}
